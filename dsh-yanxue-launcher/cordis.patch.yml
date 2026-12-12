@@ -1,0 +1,20 @@
+# ============================================================================
+# dsh-yanxue-launcher 的 bundle patch —— 把研学Agent启动器挂进 DSH 配置树
+#
+# id 必须与包名一致（商城上架契约），插件行不写行尾注释。
+# config 全部可选，缺省时走 index.js 内置默认值：
+#   appDir    —— 研学Agent Next.js 项目目录（默认解析为插件同级 ../../研学Agent）
+#   port      —— 服务端口（默认 3000）
+#   host      —— 应用监听/探测主机（默认 127.0.0.1）
+#   proxyPort —— 嵌入代理端口（默认 3100，仅绑定回环；iframe 经它访问应用）
+#   autostart —— 宿主启动时若服务不可达是否自动 spawn npm run dev（默认 true）
+# ============================================================================
+
+- insert:
+    - id: dsh-yanxue-launcher
+      name: 'dsh-yanxue-launcher'
+      config:
+        port: 3000
+        host: '127.0.0.1'
+        proxyPort: 3100
+        autostart: true

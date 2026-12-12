@@ -1,0 +1,46 @@
+{
+  "name": "dsh-yanxue-launcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "在 DeepSeek Harness 侧边栏一键进入研学Agent工作台：自动启动本地 Next.js 服务并内嵌完整六步研学方案工作流。",
+  "type": "module",
+  "main": "index.js",
+  "icon": "icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "yanxue",
+    "web-ui",
+    "launcher"
+  ],
+  "license": "MIT"
+}
